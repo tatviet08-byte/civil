@@ -46,6 +46,8 @@ Khi chạy thử nhanh có thể dùng lệnh `NETLOAD` trỏ tới `artifacts\2
 | `TCVN_CORRIDOR` | Tạo corridor từ tuyến + trắc dọc thiết kế + Assembly, gán mặt phủ tự nhiên làm đích taluy, tạo mặt phủ Top/Datum. |
 | `TCVN_VETD` | Vẽ khung trắc dọc toàn tuyến. |
 | `TCVN_VETN` | Vẽ hàng loạt trắc ngang: dàn theo khổ giấy nếu có template .dwt + layout, không thì xếp nháp trong Model. |
+| `TCVN_DANTN` | Dàn trắc ngang để in, không cần template: tự xếp theo cột lên tờ A1/A2/A3 theo tỉ lệ (tránh khung tên), vẽ khung + khung tên (tên tuyến, lý trình từ–đến, tỉ lệ, số tờ), tạo layout + viewport khoá tỉ lệ cho từng tờ. |
+| `TCVN_NUTGIAO` | Vẽ bình đồ nút giao cùng mức (ngã ba/ngã tư, giao chéo): mép đường, cong rẽ R, ký hiệu tiếp đầu/tiếp cuối, bảng thông số góc giao, θ, R, T, K, P, lý trình TĐ/TC, toạ độ tâm cong (X Bắc, Y Đông). |
 | `TCVN_KHOILUONG` | Tính khối lượng đào/đắp nền: trắc ngang tự nhiên (file) + cao độ tim từ trắc dọc thiết kế + mặt cắt điển hình, xuất CSV mở bằng Excel. |
 | `TCVN_KIEMTRATUYEN` | Kiểm tra bán kính cong nằm và độ dốc dọc theo TCVN 4054:2005 với tốc độ thiết kế nhập vào. |
 
