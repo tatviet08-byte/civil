@@ -10,6 +10,7 @@ using Autodesk.AutoCAD.Runtime;
 [assembly: CommandClass(typeof(RoadTcvn.Civil.Commands.AssemblyCommands))]
 [assembly: CommandClass(typeof(RoadTcvn.Civil.Commands.CorridorCommands))]
 [assembly: CommandClass(typeof(RoadTcvn.Civil.Commands.SheetCommands))]
+[assembly: CommandClass(typeof(RoadTcvn.Civil.Commands.SectionSheetCommands))]
 
 namespace RoadTcvn.Civil;
 
@@ -19,7 +20,7 @@ public sealed class PluginApp : IExtensionApplication
     public void Initialize()
     {
         var ed = Application.DocumentManager.MdiActiveDocument?.Editor;
-        ed?.WriteMessage("\nRoadTcvn đã nạp. Lệnh: TCVN_THIETLAP, TCVN_NHAPTD, TCVN_NHAPTN, TCVN_KIEMTRATUYEN, TCVN_MATCAT, TCVN_CORRIDOR, TCVN_KHOILUONG, TCVN_VETD, TCVN_VETN.\n");
+        ed?.WriteMessage("\nRoadTcvn đã nạp. Lệnh: TCVN_THIETLAP, TCVN_NHAPTD, TCVN_NHAPTN, TCVN_KIEMTRATUYEN, TCVN_MATCAT, TCVN_CORRIDOR, TCVN_KHOILUONG, TCVN_VETD, TCVN_VETN, TCVN_DANTN.\n");
     }
 
     public void Terminate() { }
