@@ -43,6 +43,9 @@ Khi chạy thử nhanh có thể dùng lệnh `NETLOAD` trỏ tới `artifacts\2
 | `TCVN_NHAPTD` | Nhập trắc dọc tự nhiên từ Excel/CSV/TXT (tên cọc, lý trình hoặc khoảng cách lẻ, cao độ) và tạo Profile trên tuyến. |
 | `TCVN_NHAPTN` | Nhập trắc ngang tự nhiên từ Excel/CSV/TXT: dựng mặt phủ TIN và nhóm sample line tại từng cọc. |
 | `TCVN_MATCAT` | Tạo Assembly từ mặt cắt điển hình (làn, lề gia cố, lề đất, taluy) bằng subassembly có sẵn của Civil 3D. |
+| `TCVN_CORRIDOR` | Tạo corridor từ tuyến + trắc dọc thiết kế + Assembly, gán mặt phủ tự nhiên làm đích taluy, tạo mặt phủ Top/Datum. |
+| `TCVN_VETD` | Vẽ khung trắc dọc toàn tuyến. |
+| `TCVN_VETN` | Vẽ hàng loạt trắc ngang: dàn theo khổ giấy nếu có template .dwt + layout, không thì xếp nháp trong Model. |
 | `TCVN_KHOILUONG` | Tính khối lượng đào/đắp nền: trắc ngang tự nhiên (file) + cao độ tim từ trắc dọc thiết kế + mặt cắt điển hình, xuất CSV mở bằng Excel. |
 | `TCVN_KIEMTRATUYEN` | Kiểm tra bán kính cong nằm và độ dốc dọc theo TCVN 4054:2005 với tốc độ thiết kế nhập vào. |
 
@@ -69,5 +72,10 @@ Khối lượng hiện tính theo mặt hoàn thiện tới mặt đất tự nh
 
 1. Khung dự án, thiết lập layer/kiểu chữ *(đã có `TCVN_THIETLAP`; style Civil 3D đang làm)*
 2. Nhập dữ liệu đa nguồn → trắc dọc, trắc ngang tự nhiên *(đã có Excel/CSV/TXT; LandXML và định dạng phần mềm VN đang làm)*
-3. Mặt cắt điển hình và corridor theo TCVN 4054:2005, TCVN 13592:2022 *(đã có `TCVN_MATCAT`, cấp III/IV; corridor, siêu cao, rãnh đang làm)*
-4. Dàn trang trắc dọc/trắc ngang và tính khối lượng, xuất Excel *(đã có lõi tính diện tích đào/đắp và khối lượng theo trung bình cộng diện tích, `src/RoadTcvn.Core/Quantities`)*
+3. Mặt cắt điển hình và corridor theo TCVN 4054:2005, TCVN 13592:2022 *(đã có `TCVN_MATCAT`, `TCVN_CORRIDOR`, cấp III/IV, rãnh trong cut dùng subassembly có sẵn; siêu cao chờ số liệu tiêu chuẩn)*
+4. Dàn trang trắc dọc/trắc ngang và tính khối lượng, xuất Excel *(đã có `TCVN_VETD`, `TCVN_VETN`, `TCVN_KHOILUONG`; khung tên/template .dwt chờ mẫu của đơn vị; đã có lõi tính diện tích đào/đắp và khối lượng theo trung bình cộng diện tích, `src/RoadTcvn.Core/Quantities`)*
+
+## Quy ước
+
+* Trắc dọc tự nhiên do `TCVN_NHAPTD` tạo có tên bắt đầu bằng `TN_`. Các lệnh chọn trắc dọc thiết kế bỏ qua những trắc dọc này.
+* Lệnh nào phải đoán tên tham số Civil 3D (subassembly) sẽ in dòng `[Cần kiểm tra]` kèm danh sách tham số thật nếu không khớp.

@@ -103,19 +103,23 @@ public sealed class AssemblyCommands
         }
     }
 
-    /// <summary>Đặt tham số số thực; nếu tên tham số không có (khác phiên bản), ghi lại để báo người dùng.</summary>
+    /// <summary>
+    /// Đặt tham số số thực. So khớp theo khoá nội bộ hoặc tên hiển thị (bỏ dấu cách, không phân biệt hoa thường),
+    /// vì tài liệu Autodesk chỉ công bố tên hiển thị ("Fill Slope"). Không khớp thì ghi lại để báo người dùng.
+    /// </summary>
     private static void SetDouble(Subassembly sa, string key, double value, List<string> problems)
     {
+        static string Norm(string? s) => (s ?? "").Replace(" ", "").ToUpperInvariant();
         foreach (ParamDouble p in sa.ParamsDouble)
         {
-            if (p.Key == key)
+            if (Norm(p.Key) == Norm(key) || Norm(p.DisplayName) == Norm(key))
             {
                 p.Value = value;
                 return;
             }
         }
         var keys = new List<string>();
-        foreach (ParamDouble p in sa.ParamsDouble) keys.Add(p.Key);
+        foreach (ParamDouble p in sa.ParamsDouble) keys.Add($"{p.Key} ({p.DisplayName})");
         problems.Add($"{sa.Name}: không có tham số '{key}'. Tham số hiện có: {string.Join(", ", keys)}");
     }
 

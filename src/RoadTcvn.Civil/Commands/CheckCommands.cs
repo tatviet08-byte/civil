@@ -66,7 +66,7 @@ public sealed class CheckCommands
         foreach (ObjectId pid in alignment.GetProfileIds())
         {
             var profile = (Profile)tr.GetObject(pid, OpenMode.ForRead);
-            if (profile.ProfileType != ProfileType.FG) continue;
+            if (profile.ProfileType != ProfileType.FG || CivilSectionHelpers.IsGroundProfileName(profile.Name)) continue;
             foreach (ProfilePVI pvi in profile.PVIs)
             {
                 if (double.IsNaN(pvi.GradeOut) || double.IsInfinity(pvi.GradeOut)) continue;

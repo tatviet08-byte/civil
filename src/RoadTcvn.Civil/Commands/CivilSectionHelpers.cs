@@ -8,6 +8,12 @@ namespace RoadTcvn.Civil.Commands;
 
 internal static class CivilSectionHelpers
 {
+    /// <summary>
+    /// Trắc dọc tự nhiên do TCVN_NHAPTD tạo cũng là layout profile (kiểu FG) nên phân biệt bằng tiền tố "TN_".
+    /// </summary>
+    public static bool IsGroundProfileName(string name) =>
+        name.StartsWith("TN_", System.StringComparison.OrdinalIgnoreCase);
+
     public static string PluginDirectory =>
         System.IO.Path.GetDirectoryName(typeof(CivilSectionHelpers).Assembly.Location)!;
 
@@ -40,7 +46,7 @@ internal static class CivilSectionHelpers
     {
         var profiles = alignment.GetProfileIds().Cast<ObjectId>()
             .Select(id => (Autodesk.Civil.DatabaseServices.Profile)tr.GetObject(id, OpenMode.ForRead))
-            .Where(p => p.ProfileType == Autodesk.Civil.DatabaseServices.ProfileType.FG)
+            .Where(p => p.ProfileType == Autodesk.Civil.DatabaseServices.ProfileType.FG && !IsGroundProfileName(p.Name))
             .ToList();
         if (profiles.Count == 0)
         {
