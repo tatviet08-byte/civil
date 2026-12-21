@@ -25,7 +25,7 @@ Mỗi phiên bản được build riêng với DLL Autodesk của chính nó: `d
 
 ## Build và cài đặt (Windows)
 
-Yêu cầu: .NET SDK 8 trở lên, Civil 3D đã cài (dùng DLL trong `C:\Program Files\Autodesk\AutoCAD 20xx\`).
+Yêu cầu: .NET SDK 8 trở lên. Nếu máy đã cài Civil 3D, build dùng DLL trong `C:\Program Files\Autodesk\AutoCAD 20xx\`. Nếu chưa cài, bản 2024, 2025, 2026 vẫn build được nhờ gói NuGet chính thức của Autodesk (`AutoCAD.NET`, `Civil3D.NET`); bản 2020–2023 cần máy có cài Civil 3D.
 
 ```powershell
 .\build.ps1                    # tự tìm các bản Civil 3D đã cài, chạy test, build, đóng gói
@@ -39,12 +39,16 @@ Khi chạy thử nhanh có thể dùng lệnh `NETLOAD` trỏ tới `artifacts\2
 
 | Lệnh | Chức năng |
 |---|---|
-| `TCVN_NHAPTD` | Nhập trắc dọc tự nhiên từ CSV/TXT (tên cọc, lý trình hoặc khoảng cách lẻ, cao độ) và tạo Profile trên tuyến. |
+| `TCVN_THIETLAP` | Tạo/cập nhật layer và kiểu chữ (Arial, hiển thị tiếng Việt) theo `data/drawing/thiet-lap-ban-ve.json`. Chạy lại nhiều lần được. |
+| `TCVN_NHAPTD` | Nhập trắc dọc tự nhiên từ Excel/CSV/TXT (tên cọc, lý trình hoặc khoảng cách lẻ, cao độ) và tạo Profile trên tuyến. |
+| `TCVN_NHAPTN` | Nhập trắc ngang tự nhiên từ Excel/CSV/TXT: dựng mặt phủ TIN và nhóm sample line tại từng cọc. |
 | `TCVN_KIEMTRATUYEN` | Kiểm tra bán kính cong nằm và độ dốc dọc theo TCVN 4054:2005 với tốc độ thiết kế nhập vào. |
 
 ## Định dạng số liệu
 
-Tự nhận dấu phân cách tab, `;` hoặc `,`. Dấu thập phân `.` hoặc `,` (khi không dùng `,` làm phân cách). Lý trình nhập dạng `Km1+250.5` hoặc `1250.5`. Xem `samples/`.
+Đọc trực tiếp file Excel `.xlsx` (sheet đầu tiên, hoặc chọn sheet khi file có nhiều sheet), không cần cài Excel. File `.xls` cũ cần lưu lại thành `.xlsx`.
+
+Với CSV/TXT: tự nhận dấu phân cách tab, `;` hoặc `,`. Dấu thập phân `.` hoặc `,` (khi không dùng `,` làm phân cách). Lý trình nhập dạng `Km1+250.5` hoặc `1250.5`. Xem `samples/`.
 
 * Trắc dọc: `TenCoc;LyTrinh;CaoDo`
 * Trắc ngang: `TenCoc;LyTrinh;kc1;z1;kc2;z2;...` (khoảng cách lệch tim: trái âm, phải dương)

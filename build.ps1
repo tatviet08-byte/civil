@@ -21,5 +21,7 @@ foreach ($v in $Versions) {
     dotnet build "$root\src\RoadTcvn.Civil" -c Release -p:Civil3DVersion=$v
     New-Item "$bundle\Contents\$v" -ItemType Directory -Force | Out-Null
     Copy-Item "$root\artifacts\$v\*.dll" "$bundle\Contents\$v" -Force
+    # File cấu hình để người dùng tự sửa layer/kiểu chữ mà không cần build lại
+    Copy-Item "$root\data\drawing\*.json" "$bundle\Contents\$v" -Force
 }
 Write-Host "Xong. Chép $bundle vào %APPDATA%\Autodesk\ApplicationPlugins\" -ForegroundColor Green

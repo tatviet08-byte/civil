@@ -9,5 +9,9 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\..\data\standards\*.json" LinkBase="Standards\Data" />
+    <EmbeddedResource Include="..\..\data\drawing\*.json" LinkBase="Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="RoadTcvn.Core.Tests" />
   </ItemGroup>
 </Project>

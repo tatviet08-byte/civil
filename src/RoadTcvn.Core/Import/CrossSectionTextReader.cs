@@ -11,17 +11,19 @@ namespace RoadTcvn.Core.Import;
 /// </summary>
 public sealed class CrossSectionTextReader
 {
-    public IReadOnlyList<CrossSectionData> Read(string path)
-    {
-        using var reader = new StreamReader(path);
-        return Read(reader);
-    }
+    /// <summary>Đọc từ file .csv/.txt/.xlsx.</summary>
+    public IReadOnlyList<CrossSectionData> Read(string path, string? sheetName = null) =>
+        Read(TableSource.FromFile(path, sheetName));
 
-    public IReadOnlyList<CrossSectionData> Read(TextReader reader)
+    public IReadOnlyList<CrossSectionData> Read(TextReader reader) => Read(TableSource.FromText(reader));
+
+    public IReadOnlyList<CrossSectionData> Read(IEnumerable<TableRow> rows)
     {
         var result = new List<CrossSectionData>();
-        foreach (var (lineNo, cells) in DelimitedText.ReadRows(reader))
+        foreach (var row in rows)
         {
+            var lineNo = row.LineNumber;
+            var cells = row.Cells;
             if (!Chainage.TryParse(cells.Length > 1 ? cells[1] : null, out var chainage))
             {
                 if (result.Count == 0) continue; // dòng tiêu đề

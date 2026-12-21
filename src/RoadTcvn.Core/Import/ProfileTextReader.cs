@@ -26,20 +26,22 @@ public sealed class ProfileTextReader
     /// <summary>Lý trình cọc đầu tiên khi dùng khoảng cách lẻ.</summary>
     public double StartChainage { get; set; }
 
-    public IReadOnlyList<Station> Read(string path)
-    {
-        using var reader = new StreamReader(path);
-        return Read(reader);
-    }
+    /// <summary>Đọc từ file .csv/.txt/.xlsx (Excel: sheet đầu tiên hoặc sheet chỉ định).</summary>
+    public IReadOnlyList<Station> Read(string path, string? sheetName = null) =>
+        Read(TableSource.FromFile(path, sheetName));
 
-    public IReadOnlyList<Station> Read(TextReader reader)
+    public IReadOnlyList<Station> Read(TextReader reader) => Read(TableSource.FromText(reader));
+
+    public IReadOnlyList<Station> Read(IEnumerable<TableRow> rows)
     {
         var result = new List<Station>();
         var running = StartChainage;
         var first = true;
 
-        foreach (var (lineNo, cells) in DelimitedText.ReadRows(reader))
+        foreach (var row in rows)
         {
+            var lineNo = row.LineNumber;
+            var cells = row.Cells;
             if (cells.Length < 3)
                 throw new ImportException(lineNo, "cần ít nhất 3 cột: tên cọc, lý trình/khoảng cách, cao độ.");
 

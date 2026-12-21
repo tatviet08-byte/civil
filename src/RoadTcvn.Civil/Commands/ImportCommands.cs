@@ -27,6 +27,7 @@ public sealed class ImportCommands
 
         var path = CivilHelpers.PromptOpenFile(ed, "Chọn file trắc dọc tự nhiên");
         if (path == null) return;
+        if (!CivilHelpers.TryPromptSheet(ed, path, out var sheet)) return;
 
         var modeOpts = new PromptKeywordOptions("\nCột 2 là [LyTrinh/KhoangCachLe] <LyTrinh>: ");
         modeOpts.Keywords.Add("LyTrinh");
@@ -46,9 +47,9 @@ public sealed class ImportCommands
         System.Collections.Generic.IReadOnlyList<CoreStation> stations;
         try
         {
-            stations = reader.Read(path);
+            stations = reader.Read(path, sheet);
         }
-        catch (System.Exception ex) when (ex is ImportException || ex is System.IO.IOException)
+        catch (System.Exception ex) when (ex is ImportException || ex is System.IO.IOException || ex is System.NotSupportedException)
         {
             ed.WriteMessage($"\nLỗi đọc file: {ex.Message}");
             return;

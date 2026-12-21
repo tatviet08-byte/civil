@@ -1,0 +1,26 @@
+{
+  "note": "Bộ layer và kiểu chữ mặc định. Sửa file này để theo quy chuẩn bản vẽ của đơn vị. Màu theo chỉ số ACI, nét theo 1/100 mm.",
+  "textStyles": [
+    { "name": "TCVN_CHU", "font": "Arial", "widthFactor": 0.85, "oblique": 0 },
+    { "name": "TCVN_CHU_NGHIENG", "font": "Arial", "widthFactor": 0.85, "oblique": 15 },
+    { "name": "TCVN_TIEUDE", "font": "Arial", "widthFactor": 1.0, "oblique": 0, "bold": true }
+  ],
+  "layers": [
+    { "name": "TK_TIMTUYEN",       "color": 1,   "linetype": "CENTER",     "lineweight": 25, "description": "Tim tuyến thiết kế" },
+    { "name": "TK_MEPDUONG",       "color": 2,   "linetype": "Continuous", "lineweight": 35, "description": "Mép phần xe chạy, mép lề" },
+    { "name": "TK_CONG_NAM",       "color": 6,   "linetype": "Continuous", "lineweight": 25, "description": "Yếu tố cong nằm, siêu cao" },
+    { "name": "TK_TRACDOC",        "color": 1,   "linetype": "Continuous", "lineweight": 35, "description": "Đường đỏ trắc dọc" },
+    { "name": "TK_TRACNGANG",      "color": 1,   "linetype": "Continuous", "lineweight": 35, "description": "Đường thiết kế trắc ngang" },
+    { "name": "TK_KETCAU",         "color": 4,   "linetype": "Continuous", "lineweight": 18, "description": "Kết cấu áo đường" },
+    { "name": "TK_TALUY",          "color": 3,   "linetype": "Continuous", "lineweight": 25, "description": "Mái taluy đào đắp" },
+    { "name": "TN_DIAHINH",        "color": 8,   "linetype": "Continuous", "lineweight": 18, "description": "Địa hình tự nhiên, mặt phủ" },
+    { "name": "TN_TRACDOC",        "color": 3,   "linetype": "Continuous", "lineweight": 25, "description": "Đường tự nhiên trắc dọc" },
+    { "name": "TN_TRACNGANG",      "color": 3,   "linetype": "Continuous", "lineweight": 25, "description": "Đường tự nhiên trắc ngang" },
+    { "name": "TN_SAMPLELINE",     "color": 9,   "linetype": "Continuous", "lineweight": 13, "description": "Sample line cọc" },
+    { "name": "GHICHU_CHU",        "color": 7,   "linetype": "Continuous", "lineweight": 18, "description": "Chữ, ghi chú" },
+    { "name": "GHICHU_KICHTHUOC",  "color": 7,   "linetype": "Continuous", "lineweight": 13, "description": "Kích thước" },
+    { "name": "GHICHU_BANGBIEU",   "color": 7,   "linetype": "Continuous", "lineweight": 18, "description": "Bảng biểu, bảng khối lượng" },
+    { "name": "KHUNG_TEN",         "color": 7,   "linetype": "Continuous", "lineweight": 50, "description": "Khung bản vẽ, khung tên" },
+    { "name": "DEFPOINTS_KHUNGNHIN","color": 8,  "linetype": "Continuous", "lineweight": 13, "description": "Khung viewport (không in)", "plot": false }
+  ]
+}
