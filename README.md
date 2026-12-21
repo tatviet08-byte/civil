@@ -59,7 +59,7 @@ Với CSV/TXT: tự nhận dấu phân cách tab, `;` hoặc `,`. Dấu thập p
 
 ## Lộ trình
 
-1. Khung dự án và template TCVN *(đang làm)*
-2. Nhập dữ liệu đa nguồn (Excel, LandXML, định dạng phần mềm VN) → tuyến, trắc dọc, trắc ngang tự nhiên
+1. Khung dự án, thiết lập layer/kiểu chữ *(đã có `TCVN_THIETLAP`; style Civil 3D đang làm)*
+2. Nhập dữ liệu đa nguồn → trắc dọc, trắc ngang tự nhiên *(đã có Excel/CSV/TXT; LandXML và định dạng phần mềm VN đang làm)*
 3. Mặt cắt điển hình (assembly/subassembly) và corridor theo TCVN 4054:2005, TCVN 13592:2022
-4. Dàn trang trắc dọc/trắc ngang và tính khối lượng, xuất Excel
+4. Dàn trang trắc dọc/trắc ngang và tính khối lượng, xuất Excel *(đã có lõi tính diện tích đào/đắp và khối lượng theo trung bình cộng diện tích, `src/RoadTcvn.Core/Quantities`)*
