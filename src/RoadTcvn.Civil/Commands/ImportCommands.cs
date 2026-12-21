@@ -8,6 +8,7 @@ using Autodesk.Civil.ApplicationServices;
 using Autodesk.Civil.DatabaseServices;
 using RoadTcvn.Core.Import;
 using RoadTcvn.Core.Models;
+using CoreStation = RoadTcvn.Core.Models.Station;
 
 namespace RoadTcvn.Civil.Commands;
 
@@ -42,12 +43,12 @@ public sealed class ImportCommands
                 : ProfileTextReader.DistanceMode.Chainage,
         };
 
-        System.Collections.Generic.IReadOnlyList<Station> stations;
+        System.Collections.Generic.IReadOnlyList<CoreStation> stations;
         try
         {
             stations = reader.Read(path);
         }
-        catch (Exception ex) when (ex is ImportException || ex is System.IO.IOException)
+        catch (System.Exception ex) when (ex is ImportException || ex is System.IO.IOException)
         {
             ed.WriteMessage($"\nLỗi đọc file: {ex.Message}");
             return;

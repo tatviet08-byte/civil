@@ -1,15 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     Plugin nạp vào Civil 3D. Build cho từng phiên bản bằng -p:Civil3DVersion=20xx.
-    Thư viện Autodesk tham chiếu trực tiếp từ thư mục cài đặt (không copy ra output).
+
+    Thư viện Autodesk lấy theo thứ tự:
+      1. Thư mục cài đặt Civil 3D trên máy (AcadDir) nếu có.
+      2. Nếu không có (máy build/CI), dùng gói NuGet chính thức của Autodesk:
+         AutoCAD.NET + Civil3D.NET (chỉ có cho 2024 trở đi).
+    Không bản nào được copy ra output (Civil 3D đã có sẵn).
   -->
   <PropertyGroup>
     <RootNamespace>RoadTcvn.Civil</RootNamespace>
     <AssemblyName>RoadTcvn.Civil</AssemblyName>
     <PlatformTarget>x64</PlatformTarget>
-    <UseWPF>true</UseWPF>
-    <UseWindowsForms>true</UseWindowsForms>
     <AcadDir Condition="'$(AcadDir)' == ''">C:\Program Files\Autodesk\AutoCAD $(Civil3DVersion)\</AcadDir>
+    <UseLocalAcad Condition="Exists('$(AcadDir)C3D\AeccDbMgd.dll')">true</UseLocalAcad>
     <OutputPath>..\..\artifacts\$(Civil3DVersion)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
@@ -20,9 +24,11 @@
   <PropertyGroup Condition="$(Civil3DVersion) &gt;= 2025">
     <TargetFramework>net8.0-windows</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 
-  <ItemGroup>
+  <!-- 1. Tham chiếu từ máy đã cài Civil 3D -->
+  <ItemGroup Condition="'$(UseLocalAcad)' == 'true'">
     <Reference Include="accoremgd"><HintPath>$(AcadDir)accoremgd.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="acdbmgd"><HintPath>$(AcadDir)acdbmgd.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="acmgd"><HintPath>$(AcadDir)acmgd.dll</HintPath><Private>false</Private></Reference>
@@ -30,6 +36,28 @@
     <Reference Include="AecBaseMgd"><HintPath>$(AcadDir)ACA\AecBaseMgd.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="AeccDbMgd"><HintPath>$(AcadDir)C3D\AeccDbMgd.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
+
+  <!-- 2. Gói NuGet Autodesk khi máy không cài Civil 3D -->
+  <PropertyGroup Condition="'$(UseLocalAcad)' != 'true'">
+    <AcadNuGet Condition="'$(Civil3DVersion)' == '2024'">24.3.0</AcadNuGet>
+    <Civil3DNuGet Condition="'$(Civil3DVersion)' == '2024'">13.6.1781</Civil3DNuGet>
+    <AcadNuGet Condition="'$(Civil3DVersion)' == '2025'">25.0.1</AcadNuGet>
+    <Civil3DNuGet Condition="'$(Civil3DVersion)' == '2025'">13.7.1175</Civil3DNuGet>
+    <AcadNuGet Condition="'$(Civil3DVersion)' == '2026'">25.1.0</AcadNuGet>
+    <Civil3DNuGet Condition="'$(Civil3DVersion)' == '2026'">13.8.1516</Civil3DNuGet>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseLocalAcad)' != 'true' And '$(AcadNuGet)' != ''">
+    <PackageReference Include="AutoCAD.NET" Version="$(AcadNuGet)" ExcludeAssets="runtime" />
+    <PackageReference Include="Civil3D.NET" Version="$(Civil3DNuGet)" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="CheckAutodeskReferences" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(UseLocalAcad)' != 'true' And '$(AcadNuGet)' == ''">
+    <Error Text="Không tìm thấy Civil 3D $(Civil3DVersion) tại $(AcadDir) và không có gói NuGet cho bản này. Cài Civil 3D hoặc truyền -p:AcadDir=..." />
+  </Target>
 
   <ItemGroup>
     <ProjectReference Include="..\RoadTcvn.Core\RoadTcvn.Core.csproj" />

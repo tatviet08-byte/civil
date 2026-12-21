@@ -71,7 +71,10 @@ public sealed class CheckCommands
             {
                 if (double.IsNaN(pvi.GradeOut) || double.IsInfinity(pvi.GradeOut)) continue;
                 var r = checker.CheckGrade(pvi.GradeOut * 100);
-                Report(ed, r, $"Dốc dọc '{profile.Name}' sau {pvi.Station.ToChainageString()}", ref errors, ref warnings);
+#pragma warning disable CS0618 // RawStation không có ở mọi phiên bản cũ; Station vẫn dùng được.
+                var station = pvi.Station;
+#pragma warning restore CS0618
+                Report(ed, r, $"Dốc dọc '{profile.Name}' sau {station.ToChainageString()}", ref errors, ref warnings);
             }
         }
 
