@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    Civil3DVersion chọn phiên bản Civil 3D để build: 2020..2026.
+    2020–2024 chạy trên .NET Framework 4.8, 2025 trở đi chạy trên .NET 8.
+    Ví dụ: dotnet build -p:Civil3DVersion=2024
+  -->
+  <PropertyGroup>
+    <Civil3DVersion Condition="'$(Civil3DVersion)' == ''">2024</Civil3DVersion>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <Company>RoadTcvn</Company>
+    <Product>Civil 3D Road Design TCVN</Product>
+  </PropertyGroup>
+</Project>

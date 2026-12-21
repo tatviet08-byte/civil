@@ -1,0 +1,15 @@
+{
+  "code": "TCVN 4054:2005",
+  "title": "Đường ô tô - Yêu cầu thiết kế",
+  "note": "CẦN ĐỐI CHIẾU với bản tiêu chuẩn gốc trước khi dùng cho hồ sơ. Giá trị nhập ban đầu, chưa được kỹ sư kiểm tra.",
+  "verified": false,
+  "designSpeeds": [
+    { "speed": 120, "minRadiusLimit": 650, "minRadiusNormal": 1000, "minRadiusNoSuperelevation": 5500, "maxGradePercent": 3 },
+    { "speed": 100, "minRadiusLimit": 400, "minRadiusNormal": 700,  "minRadiusNoSuperelevation": 4000, "maxGradePercent": 4 },
+    { "speed": 80,  "minRadiusLimit": 250, "minRadiusNormal": 400,  "minRadiusNoSuperelevation": 2500, "maxGradePercent": 5 },
+    { "speed": 60,  "minRadiusLimit": 125, "minRadiusNormal": 250,  "minRadiusNoSuperelevation": 1500, "maxGradePercent": 6 },
+    { "speed": 40,  "minRadiusLimit": 60,  "minRadiusNormal": 125,  "minRadiusNoSuperelevation": 600,  "maxGradePercent": 7 },
+    { "speed": 30,  "minRadiusLimit": 30,  "minRadiusNormal": 60,   "minRadiusNoSuperelevation": 350,  "maxGradePercent": 8 },
+    { "speed": 20,  "minRadiusLimit": 15,  "minRadiusNormal": 50,   "minRadiusNoSuperelevation": 250,  "maxGradePercent": 9 }
+  ]
+}

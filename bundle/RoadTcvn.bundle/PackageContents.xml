@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gói Autoloader: chép thư mục RoadTcvn.bundle vào %APPDATA%\Autodesk\ApplicationPlugins\ -->
+<!-- Mỗi phiên bản Civil 3D nạp DLL build riêng cho nó (build.ps1 tạo Contents/<năm>/). -->
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" ProductType="Application"
+                    Name="RoadTcvn" AppVersion="0.1.0" Description="Thiết kế đường theo TCVN trên Civil 3D"
+                    Author="RoadTcvn" ProductCode="{8B6B9A57-2E3C-4C55-9D55-6E3A1F0B7C11}">
+  <CompanySupportInfo />
+  <Components Description="Civil 3D 2020">
+    <RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R23.1" SeriesMax="R23.1" />
+    <ComponentEntry AppName="RoadTcvn" ModuleName="./Contents/2020/RoadTcvn.Civil.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="Civil 3D 2021">
+    <RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R24.0" SeriesMax="R24.0" />
+    <ComponentEntry AppName="RoadTcvn" ModuleName="./Contents/2021/RoadTcvn.Civil.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="Civil 3D 2022">
+    <RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R24.1" SeriesMax="R24.1" />
+    <ComponentEntry AppName="RoadTcvn" ModuleName="./Contents/2022/RoadTcvn.Civil.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="Civil 3D 2023">
+    <RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R24.2" SeriesMax="R24.2" />
+    <ComponentEntry AppName="RoadTcvn" ModuleName="./Contents/2023/RoadTcvn.Civil.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="Civil 3D 2024">
+    <RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R24.3" SeriesMax="R24.3" />
+    <ComponentEntry AppName="RoadTcvn" ModuleName="./Contents/2024/RoadTcvn.Civil.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="Civil 3D 2025">
+    <RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R25.0" SeriesMax="R25.0" />
+    <ComponentEntry AppName="RoadTcvn" ModuleName="./Contents/2025/RoadTcvn.Civil.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+  <Components Description="Civil 3D 2026">
+    <RuntimeRequirements OS="Win64" Platform="Civil3D" SeriesMin="R25.1" SeriesMax="R25.1" />
+    <ComponentEntry AppName="RoadTcvn" ModuleName="./Contents/2026/RoadTcvn.Civil.dll" LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>

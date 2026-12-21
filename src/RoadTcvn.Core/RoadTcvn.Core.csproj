@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Thư viện lõi, không phụ thuộc Civil 3D: mô hình dữ liệu, đọc số liệu, tra tiêu chuẩn. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>RoadTcvn.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\data\standards\*.json" LinkBase="Standards\Data" />
+  </ItemGroup>
+</Project>
