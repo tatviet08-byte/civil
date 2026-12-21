@@ -1,0 +1,63 @@
+{
+  "code": "TCVN 4054:2005",
+  "note": "GIẢ ĐỊNH, CHƯA ĐỐI CHIẾU: kích thước nhập theo trí nhớ về bảng bề rộng mặt cắt ngang tối thiểu (Bảng 6, 7) của TCVN 4054:2005. Kỹ sư cần kiểm tra với bản gốc rồi đổi verified thành true. Có thể thêm cấp đường khác theo cùng mẫu.",
+  "verified": false,
+  "sections": [
+    {
+      "id": "III-DB",
+      "name": "Cấp III đồng bằng, đồi",
+      "speed": 80,
+      "laneCount": 2,
+      "laneWidth": 3.5,
+      "pavedShoulderWidth": 2.0,
+      "unpavedShoulderWidth": 0.5,
+      "laneSlopePercent": 2.0,
+      "pavedShoulderSlopePercent": 2.0,
+      "unpavedShoulderSlopePercent": 4.0,
+      "fillSlope": 1.5,
+      "cutSlope": 1.0
+    },
+    {
+      "id": "III-MN",
+      "name": "Cấp III miền núi",
+      "speed": 60,
+      "laneCount": 2,
+      "laneWidth": 3.0,
+      "pavedShoulderWidth": 1.0,
+      "unpavedShoulderWidth": 0.5,
+      "laneSlopePercent": 2.0,
+      "pavedShoulderSlopePercent": 2.0,
+      "unpavedShoulderSlopePercent": 4.0,
+      "fillSlope": 1.5,
+      "cutSlope": 1.0
+    },
+    {
+      "id": "IV-DB",
+      "name": "Cấp IV đồng bằng, đồi",
+      "speed": 60,
+      "laneCount": 2,
+      "laneWidth": 3.5,
+      "pavedShoulderWidth": 0.5,
+      "unpavedShoulderWidth": 0.5,
+      "laneSlopePercent": 2.0,
+      "pavedShoulderSlopePercent": 2.0,
+      "unpavedShoulderSlopePercent": 4.0,
+      "fillSlope": 1.5,
+      "cutSlope": 1.0
+    },
+    {
+      "id": "IV-MN",
+      "name": "Cấp IV miền núi",
+      "speed": 40,
+      "laneCount": 2,
+      "laneWidth": 2.75,
+      "pavedShoulderWidth": 0.5,
+      "unpavedShoulderWidth": 0.5,
+      "laneSlopePercent": 2.0,
+      "pavedShoulderSlopePercent": 2.0,
+      "unpavedShoulderSlopePercent": 4.0,
+      "fillSlope": 1.5,
+      "cutSlope": 1.0
+    }
+  ]
+}

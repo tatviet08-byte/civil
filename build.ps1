@@ -23,5 +23,6 @@ foreach ($v in $Versions) {
     Copy-Item "$root\artifacts\$v\*.dll" "$bundle\Contents\$v" -Force
     # File cấu hình để người dùng tự sửa layer/kiểu chữ mà không cần build lại
     Copy-Item "$root\data\drawing\*.json" "$bundle\Contents\$v" -Force
+    Copy-Item "$root\data\standards\mat-cat-dien-hinh-*.json" "$bundle\Contents\$v" -Force
 }
 Write-Host "Xong. Chép $bundle vào %APPDATA%\Autodesk\ApplicationPlugins\" -ForegroundColor Green

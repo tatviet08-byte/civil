@@ -42,6 +42,8 @@ Khi chạy thử nhanh có thể dùng lệnh `NETLOAD` trỏ tới `artifacts\2
 | `TCVN_THIETLAP` | Tạo/cập nhật layer và kiểu chữ (Arial, hiển thị tiếng Việt) theo `data/drawing/thiet-lap-ban-ve.json`. Chạy lại nhiều lần được. |
 | `TCVN_NHAPTD` | Nhập trắc dọc tự nhiên từ Excel/CSV/TXT (tên cọc, lý trình hoặc khoảng cách lẻ, cao độ) và tạo Profile trên tuyến. |
 | `TCVN_NHAPTN` | Nhập trắc ngang tự nhiên từ Excel/CSV/TXT: dựng mặt phủ TIN và nhóm sample line tại từng cọc. |
+| `TCVN_MATCAT` | Tạo Assembly từ mặt cắt điển hình (làn, lề gia cố, lề đất, taluy) bằng subassembly có sẵn của Civil 3D. |
+| `TCVN_KHOILUONG` | Tính khối lượng đào/đắp nền: trắc ngang tự nhiên (file) + cao độ tim từ trắc dọc thiết kế + mặt cắt điển hình, xuất CSV mở bằng Excel. |
 | `TCVN_KIEMTRATUYEN` | Kiểm tra bán kính cong nằm và độ dốc dọc theo TCVN 4054:2005 với tốc độ thiết kế nhập vào. |
 
 ## Định dạng số liệu
@@ -53,6 +55,12 @@ Với CSV/TXT: tự nhận dấu phân cách tab, `;` hoặc `,`. Dấu thập p
 * Trắc dọc: `TenCoc;LyTrinh;CaoDo`
 * Trắc ngang: `TenCoc;LyTrinh;kc1;z1;kc2;z2;...` (khoảng cách lệch tim: trái âm, phải dương)
 
+## Mặt cắt điển hình
+
+`data/standards/mat-cat-dien-hinh-tcvn4054.json` có sẵn 4 mặt cắt: cấp III và cấp IV, đồng bằng/đồi và miền núi (mã `III-DB`, `III-MN`, `IV-DB`, `IV-MN`). Đây là **giả định ban đầu**, chưa đối chiếu với TCVN 4054:2005. Muốn thêm cấp đường khác, chép một mục và sửa số; đặt file đã sửa cạnh DLL để plugin dùng thay bản nhúng.
+
+Khối lượng hiện tính theo mặt hoàn thiện tới mặt đất tự nhiên (chưa trừ kết cấu áo đường, chưa có rãnh dọc, vét hữu cơ, siêu cao/mở rộng).
+
 ## Lưu ý về số liệu tiêu chuẩn
 
 `data/standards/tcvn4054-2005.json` đang có `"verified": false`: các giá trị cần kỹ sư đối chiếu với bản tiêu chuẩn gốc trước khi dùng cho hồ sơ. Lệnh kiểm tra sẽ in nhắc nhở cho tới khi đổi thành `true`.
@@ -61,5 +69,5 @@ Với CSV/TXT: tự nhận dấu phân cách tab, `;` hoặc `,`. Dấu thập p
 
 1. Khung dự án, thiết lập layer/kiểu chữ *(đã có `TCVN_THIETLAP`; style Civil 3D đang làm)*
 2. Nhập dữ liệu đa nguồn → trắc dọc, trắc ngang tự nhiên *(đã có Excel/CSV/TXT; LandXML và định dạng phần mềm VN đang làm)*
-3. Mặt cắt điển hình (assembly/subassembly) và corridor theo TCVN 4054:2005, TCVN 13592:2022
+3. Mặt cắt điển hình và corridor theo TCVN 4054:2005, TCVN 13592:2022 *(đã có `TCVN_MATCAT`, cấp III/IV; corridor, siêu cao, rãnh đang làm)*
 4. Dàn trang trắc dọc/trắc ngang và tính khối lượng, xuất Excel *(đã có lõi tính diện tích đào/đắp và khối lượng theo trung bình cộng diện tích, `src/RoadTcvn.Core/Quantities`)*

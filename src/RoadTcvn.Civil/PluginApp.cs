@@ -6,6 +6,8 @@ using Autodesk.AutoCAD.Runtime;
 [assembly: CommandClass(typeof(RoadTcvn.Civil.Commands.CheckCommands))]
 [assembly: CommandClass(typeof(RoadTcvn.Civil.Commands.CrossSectionCommands))]
 [assembly: CommandClass(typeof(RoadTcvn.Civil.Commands.SetupCommands))]
+[assembly: CommandClass(typeof(RoadTcvn.Civil.Commands.QuantityCommands))]
+[assembly: CommandClass(typeof(RoadTcvn.Civil.Commands.AssemblyCommands))]
 
 namespace RoadTcvn.Civil;
 
@@ -15,7 +17,7 @@ public sealed class PluginApp : IExtensionApplication
     public void Initialize()
     {
         var ed = Application.DocumentManager.MdiActiveDocument?.Editor;
-        ed?.WriteMessage("\nRoadTcvn đã nạp. Lệnh: TCVN_THIETLAP, TCVN_NHAPTD, TCVN_NHAPTN, TCVN_KIEMTRATUYEN.\n");
+        ed?.WriteMessage("\nRoadTcvn đã nạp. Lệnh: TCVN_THIETLAP, TCVN_NHAPTD, TCVN_NHAPTN, TCVN_KIEMTRATUYEN, TCVN_MATCAT, TCVN_KHOILUONG.\n");
     }
 
     public void Terminate() { }
